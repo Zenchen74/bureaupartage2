@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Bureau {{ bureau.code }}{% endblock %}
+
+{% block body %}
+<div class="container">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 fw-bold mb-0">Bureau {{ bureau.code }}</h1>
+        <div class="d-flex gap-2">
+            <a href="{{ path('app_bureau_edit', {'id': bureau.id}) }}" class="btn btn-outline-primary btn-sm">Modifier</a>
+            <a href="{{ path('app_bureau_index') }}" class="btn btn-outline-secondary btn-sm">Retour</a>
+        </div>
+    </div>
+
+    <div class="card mb-4" style="max-width: 480px;">
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Code</dt>
+                <dd class="col-sm-8">{{ bureau.code }}</dd>
+
+                <dt class="col-sm-4">Caractéristique</dt>
+                <dd class="col-sm-8">{{ bureau.caracteristique }}</dd>
+
+                <dt class="col-sm-4">Salle</dt>
+                <dd class="col-sm-8">
+                    <a href="{{ path('app_salle_show', {'id': bureau.salle.id}) }}">
+                        {{ bureau.salle.nom }}
+                    </a>
+                </dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="mt-2">
+        {{ include('bureau/_delete_form.html.twig') }}
+    </div>
+
+</div>
+{% endblock %}

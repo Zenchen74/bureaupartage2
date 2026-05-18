@@ -7,9 +7,9 @@
 
     <div class="mb-4">
         <h1 class="h3 fw-bold">Bienvenue 👋</h1>
-        <p class="text-muted mb-1">Connecté en tant que <strong>{{ app.user.userIdentifier }}</strong></p>
+        <p class="text-muted mb-1">Connecté en tant que <strong>{{ app.user?.userIdentifier }}</strong></p>
         <div>
-            {% for role in app.user.roles %}
+            {% for role in app.user?.roles ?? [] %}
                 <span class="badge bg-secondary me-1">{{ role }}</span>
             {% endfor %}
         </div>

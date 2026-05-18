@@ -33,6 +33,20 @@
                             <a class="nav-link {{ currentRoute == 'app_demo' ? 'active' }}"
                                href="{{ path('app_demo') }}">Démo Assets</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ currentRoute starts with 'app_salle' ? 'active' }}"
+                               href="{{ path('app_salle_index') }}">Salles</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ currentRoute starts with 'app_bureau' ? 'active' }}"
+                               href="{{ path('app_bureau_index') }}">Bureaux</a>
+                        </li>
+                        {% if is_granted('ROLE_ADMIN') %}
+                        <li class="nav-item">
+                            <a class="nav-link {{ currentRoute starts with 'app_user' ? 'active' }}"
+                               href="{{ path('app_user_index') }}">Utilisateurs</a>
+                        </li>
+                        {% endif %}
                     </ul>
                     <ul class="navbar-nav align-items-center gap-2">
                         {% if app.user %}
