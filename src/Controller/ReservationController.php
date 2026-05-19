@@ -15,10 +15,10 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/reservation')]
 final class ReservationController extends AbstractController
 {
-    #[Route('/', name: 'app_reservation_index', methods: ['GET', 'POST'])]
+    #[Route('/', name: 'app_reservation_index', methods: ['GET'])]
     public function index(Request $request, BureauRepository $bureauRepository): Response
     {
-        $form = $this->createForm(RechercheDisponibiliteType::class);
+        $form = $this->createForm(RechercheDisponibiliteType::class, null, ['method' => 'GET']);
         $form->handleRequest($request);
 
         $bureauParSalle = [];

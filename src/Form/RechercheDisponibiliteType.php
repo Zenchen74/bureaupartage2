@@ -17,7 +17,6 @@ class RechercheDisponibiliteType extends AbstractType
             ->add('date', DateType::class, [
                 'label' => 'Date souhaitée',
                 'widget' => 'single_text',
-                'mapped' => false,
                 'constraints' => [
                     new NotBlank(message: 'Veuillez saisir une date.'),
                     new GreaterThanOrEqual(
@@ -33,6 +32,7 @@ class RechercheDisponibiliteType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => null,
+            'csrf_protection' => false,
         ]);
     }
 }
