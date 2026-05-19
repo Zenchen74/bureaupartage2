@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes réservations{% endblock %}
+
+{% block body %}
+<div class="container">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 fw-bold mb-0">Mes réservations à venir</h1>
+        <a href="{{ path('app_reservation_index') }}" class="btn btn-primary btn-sm">Réserver un bureau</a>
+    </div>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+    {% for message in app.flashes('danger') %}
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+
+    {% if reservations is empty %}
+        <div class="alert alert-info">
+            Vous n'avez aucune réservation à venir.
+            <a href="{{ path('app_reservation_index') }}">Réserver un bureau</a>
+        </div>
+    {% else %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Date</th>
+                        <th>Salle</th>
+                        <th>Bureau</th>
+                        <th>Caractéristique</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reservation in reservations %}
+                        <tr>
+                            <td>{{ reservation.date|date('d/m/Y') }}</td>
+                            <td>{{ reservation.bureau.salle.nom }}</td>
+                            <td><strong>{{ reservation.bureau.code }}</strong></td>
+                            <td>{{ reservation.bureau.caracteristique }}</td>
+                            <td class="text-end">
+                                <form method="post"
+                                      action="{{ path('app_reservation_annuler', {id: reservation.id}) }}"
+                                      onsubmit="return confirm('Annuler cette réservation ?');">
+                                    <input type="hidden" name="_token"
+                                           value="{{ csrf_token('annuler' ~ reservation.id) }}">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">Annuler</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

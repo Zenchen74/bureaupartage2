@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Salle;
 use App\Form\SalleType;
+use App\Repository\ReservationRepository;
 use App\Repository\SalleRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -69,6 +70,15 @@ final class SalleController extends AbstractController
         return $this->render('salle/edit.html.twig', [
             'salle' => $salle,
             'form' => $form,
+        ]);
+    }
+
+    #[Route('/{id}/reservations', name: 'app_salle_reservations', methods: ['GET'])]
+    public function reservations(Salle $salle, ReservationRepository $reservationRepository): Response
+    {
+        return $this->render('salle/reservations.html.twig', [
+            'salle' => $salle,
+            'reservations' => $reservationRepository->findBySalleSortedByDate($salle),
         ]);
     }
 

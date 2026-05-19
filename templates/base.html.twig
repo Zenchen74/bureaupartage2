@@ -29,6 +29,16 @@
                             <a class="nav-link {{ currentRoute == 'app_home' ? 'active' }}"
                                href="{{ path('app_home') }}">Accueil</a>
                         </li>
+                        {% if app.user %}
+                        <li class="nav-item">
+                            <a class="nav-link {{ currentRoute starts with 'app_reservation' ? 'active' }}"
+                               href="{{ path('app_reservation_index') }}">Réserver</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ currentRoute == 'app_reservation_mes_reservations' ? 'active' }}"
+                               href="{{ path('app_reservation_mes_reservations') }}">Mes réservations</a>
+                        </li>
+                        {% endif %}
                         <li class="nav-item">
                             <a class="nav-link {{ currentRoute == 'app_demo' ? 'active' }}"
                                href="{{ path('app_demo') }}">Démo Assets</a>

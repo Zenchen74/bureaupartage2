@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Réservations — {{ salle.nom }}{% endblock %}
+
+{% block body %}
+<div class="container">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 fw-bold mb-0">Réservations — {{ salle.nom }}</h1>
+        <a href="{{ path('app_salle_show', {id: salle.id}) }}" class="btn btn-outline-secondary btn-sm">Retour</a>
+    </div>
+
+    {% if reservations is empty %}
+        <p class="text-muted">Aucune réservation enregistrée pour cette salle.</p>
+    {% else %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Date</th>
+                        <th>Bureau</th>
+                        <th>Caractéristique</th>
+                        <th>Salarié</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reservation in reservations %}
+                        <tr>
+                            <td>{{ reservation.date|date('d/m/Y') }}</td>
+                            <td><strong>{{ reservation.bureau.code }}</strong></td>
+                            <td>{{ reservation.bureau.caracteristique }}</td>
+                            <td>
+                                {% if reservation.user.prenom or reservation.user.nom %}
+                                    {{ reservation.user.prenom }} {{ reservation.user.nom }}
+                                {% else %}
+                                    {{ reservation.user.email }}
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}
