@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}TypeVelo{% endblock %}
+
+{% block body %}
+    <h1>TypeVelo</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ type_velo.id }}</td>
+            </tr>
+            <tr>
+                <th>NomType</th>
+                <td>{{ type_velo.nomType }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_type_velo_index') }}">back to list</a>
+
+    <a href="{{ path('app_type_velo_edit', {'id': type_velo.id}) }}">edit</a>
+
+    {{ include('type_velo/_delete_form.html.twig') }}
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}TypeVelo index{% endblock %}
+
+{% block body %}
+    <h1>TypeVelo index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>NomType</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for type_velo in type_velos %}
+            <tr>
+                <td>{{ type_velo.id }}</td>
+                <td>{{ type_velo.nomType }}</td>
+                <td>
+                    <a href="{{ path('app_type_velo_show', {'id': type_velo.id}) }}">show</a>
+                    <a href="{{ path('app_type_velo_edit', {'id': type_velo.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="3">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_type_velo_new') }}">Create new</a>
+{% endblock %}
