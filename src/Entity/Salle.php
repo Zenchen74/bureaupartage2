@@ -25,6 +25,9 @@ class Salle
     #[ORM\OneToMany(targetEntity: Bureau::class, mappedBy: 'salle', orphanRemoval: true)]
     private Collection $bureaux;
 
+    #[ORM\Column]
+    private ?bool $reservable = null;
+
     public function __construct()
     {
         $this->bureaux = new ArrayCollection();
@@ -82,6 +85,18 @@ class Salle
                 $bureau->setSalle(null);
             }
         }
+
+        return $this;
+    }
+
+    public function isReservable(): ?bool
+    {
+        return $this->reservable;
+    }
+
+    public function setReservable(bool $reservable): static
+    {
+        $this->reservable = $reservable;
 
         return $this;
     }

@@ -6,6 +6,8 @@ use App\Entity\Reservation;
 use App\Form\RechercheDisponibiliteType;
 use App\Repository\BureauRepository;
 use App\Repository\ReservationRepository;
+use App\Repository\TypeVeloRepository;
+use App\Repository\VeloRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -16,7 +18,7 @@ use Symfony\Component\Routing\Attribute\Route;
 final class ReservationController extends AbstractController
 {
     #[Route('/', name: 'app_reservation_index', methods: ['GET'])]
-    public function index(Request $request, BureauRepository $bureauRepository): Response
+    public function index(Request $request, BureauRepository $bureauRepository, TypeVeloRepository $typeVeloRepository): Response
     {
         $form = $this->createForm(RechercheDisponibiliteType::class, null, ['method' => 'GET']);
         $form->handleRequest($request);
@@ -32,6 +34,16 @@ final class ReservationController extends AbstractController
                 $salleId = $bureau->getSalle()->getId();
                 $bureauParSalle[$salleId]['salle'] = $bureau->getSalle();
                 $bureauParSalle[$salleId]['bureaux'][] = $bureau;
+
+
+                if ($form->isSubmitted() && $form->isValid()) {
+                    $date = \DateTimeImmutable::createFromInterface($form->get('date')->getData());
+                    $typeVelo = $typeVeloRepository->findDisponibles($date);
+
+                    foreach ($velos as $velo) {
+                        $veloIdId = $bureau->getVelo()->getId();
+                        $typeVeloPourVelo[$typeVeloId]['velo'] = $typeVelo->getVelo();
+                        $typeVeloPourVelo[$veloId]['type de Velo'][] = $typeVelo;
             }
         }
 
